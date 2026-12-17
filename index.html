@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olusegun Oluwatosin Ayoade: AI safety engineer and agentic builder</title>
+<meta name="description" content="Olusegun Oluwatosin Ayoade builds software by directing AI coding agents, and builds Orunmila, an open-source tool that checks what AI agents claim against what actually happened.">
+<meta property="og:title" content="Olusegun Oluwatosin Ayoade">
+<meta property="og:description" content="AI safety engineer and agentic builder. Maker of Orunmila.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f26'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23e8a33d' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23e8a33d'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0b1f26;
+    --bg-2: #10303a;
+    --line: #1f4652;
+    --text: #e6eeeb;
+    --muted: #9fb7b4;
+    --amber: #e8a33d;
+    --amber-soft: #f3c98a;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--amber); text-underline-offset: 3px; }
+  a:hover { color: var(--amber-soft); }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 22px; }
+  header { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
+  .eyebrow { color: var(--amber); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 14px; }
+  h1 { font-size: clamp(32px, 6vw, 50px); line-height: 1.1; margin: 0 0 6px; letter-spacing: -.01em; }
+  .aka { color: var(--muted); margin: 0 0 22px; }
+  .lede { font-size: clamp(19px, 2.6vw, 22px); line-height: 1.5; max-width: 760px; margin: 0 0 26px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
+  .links a {
+    display: inline-block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px;
+    text-decoration: none; color: var(--text); background: var(--bg-2); font-size: 15px;
+  }
+  .links a:hover { border-color: var(--amber); color: var(--amber-soft); }
+  section { padding: 44px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 26px; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  h3 { font-size: 19px; margin: 0 0 6px; }
+  .feature { background: var(--bg-2); border: 1px solid var(--line); border-left: 4px solid var(--amber); border-radius: 12px; padding: 24px; }
+  .quote { font-size: 19px; margin: 0 0 18px; }
+  ul.tight { margin: 0 0 18px; padding-left: 20px; }
+  ul.tight li { margin: 6px 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 12px; margin: 20px 0; }
+  .stat { border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: var(--bg); }
+  .stat b { display: block; font-size: 26px; color: var(--amber); line-height: 1.2; }
+  .stat span { color: var(--muted); font-size: 14px; }
+  .note { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 14px; }
+  .card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .card p { margin: 0 0 10px; color: var(--text); }
+  .card .meta { color: var(--muted); font-size: 14px; margin: 0 0 8px; }
+  .timeline { list-style: none; padding: 0; margin: 0; }
+  .timeline li { padding: 14px 0 14px 18px; border-left: 2px solid var(--line); position: relative; }
+  .timeline li::before { content: ""; position: absolute; left: -6px; top: 22px; width: 10px; height: 10px; border-radius: 50%; background: var(--amber); }
+  .timeline .when { color: var(--amber); font-size: 14px; display: block; }
+  details { border: 1px solid var(--line); border-radius: 10px; margin: 10px 0; background: var(--bg-2); }
+  summary { cursor: pointer; padding: 14px 18px; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+"; color: var(--amber); display: inline-block; width: 20px; }
+  details[open] summary::before { content: "\2212"; }
+  details ul { margin: 0; padding: 0 22px 16px 40px; }
+  details li { margin: 6px 0; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); margin-left: 6px; vertical-align: 2px; }
+  footer { padding: 32px 0 56px; color: var(--muted); font-size: 14px; }
+  @media (prefers-reduced-motion: no-preference) { a, .links a { transition: color .15s, border-color .15s; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">AI safety engineer &middot; AI agentic builder</p>
+    <h1>Olusegun Oluwatosin Ayoade</h1>
+    <p class="aka">Also known as O. and KJ Sheggs.</p>
+    <p class="lede">I build software by directing AI coding agents, and I build <strong>Orunmila</strong>, an open-source tool that checks what AI agents claim against what actually happened, and who else acted.</p>
+    <ul class="links">
+      <li><a href="https://github.com/RevSheggs/orunmila">Orunmila on GitHub</a></li>
+      <li><a href="https://revsheggs.github.io/orunmila/">Live demo report</a></li>
+      <li><a href="https://github.com/RevSheggs">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/olusegun-oluwatosin-ayoade">LinkedIn</a></li>
+      <li><a href="https://tribuneonlineng.com/why-i-am-plugging-ibadan-into-the-global-tech-ecosystem-segun-ayoade/">Nigerian Tribune feature</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section id="orunmila">
+  <div class="wrap">
+    <h2>Orunmila</h2>
+    <p class="sub">Free and open source (Apache 2.0). Named after &#7884;&#768;r&uacute;nm&igrave;l&agrave;, witness to destiny.</p>
+    <div class="feature">
+      <p class="quote">Orunmila is a free command-line tool that checks what your AI coding agent said it did against what actually happened on your machine.</p>
+      <ul class="tight">
+        <li><strong>Independent witnesses.</strong> The Glove records what the agent's own hooks report. The Sentinel watches every file change, whoever made it. Protocol, the third witness, ships in December 2026: it tags every agent process and follows it into scratch copies, unwatched folders, git history, memory and rule files, and work still running after the turn.</li>
+        <li><strong>No AI judges anything.</strong> Every verdict is fixed rules over recorded facts. The Closeout Gate sends an agent back to prove or correct an unproven claim before it can finish.</li>
+        <li><strong>Across agents.</strong> Claude Code and Cursor supported; 13 more experimental, among them Codex, Gemini CLI and GitHub Copilot.</li>
+        <li><strong>An open record.</strong> A published v1 record specification, so other tools can read, check and build on what Orunmila writes.</li>
+      </ul>
+      <div class="stats">
+        <div class="stat"><b>99.6%</b><span>of agent edits in watched folders seen by the witnesses together (5,598 of 5,618)</span></div>
+        <div class="stat"><b>230</b><span>rows of the OWASP Top 10 for Agentic Applications 2026 mapped, from 59 sealed lab runs</span></div>
+        <div class="stat"><b>0</b><span>runtime dependencies</span></div>
+        <div class="stat"><b>3 &times; 3</b><span>Windows, macOS and Linux, each on Node 18, 20 and 22, in continuous integration</span></div>
+      </div>
+      <p class="note">The 99.6% was measured on one user's machine with Claude Code: a case study, not a benchmark.</p>
+      <ul class="links" style="margin-top:18px">
+        <li><a href="https://github.com/RevSheggs/orunmila">Repository</a></li>
+        <li><a href="https://revsheggs.github.io/orunmila/">Demo report</a></li>
+        <li><a href="https://www.npmjs.com/package/orunmila">npm</a></li>
+        <li><a href="https://github.com/RevSheggs/orunmila/blob/main/docs/WHITEPAPER.md">White paper</a></li>
+        <li><a href="https://github.com/RevSheggs/orunmila/blob/main/docs/MEASURING_AGENT_CLAIMS.md">Measuring agent claims</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="products">
+  <div class="wrap">
+    <h2>Live products</h2>
+    <p class="sub">Each one built by directing AI coding agents.</p>
+    <div class="grid">
+      <article class="card">
+        <h3><a href="https://kalku.ai">Kalku</a></h3>
+        <p class="meta">kalku.ai &middot; Telegram and the web</p>
+        <p>An AI-powered money diary. Log money in English, Pidgin, Yor&ugrave;b&aacute;, Hausa or Igbo; it reads receipts and bank statements, and works in about 200 currencies.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://oneside.app">OneSide</a></h3>
+        <p class="meta">oneside.app &middot; Android app on Google Play</p>
+        <p>A digital client book for tailors: clients, measurements, orders and payments, in one place.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://nairoke.com">KaraokeCore by Nairoke</a></h3>
+        <p class="meta">nairoke.com</p>
+        <p>Karaoke operations software for venues: the singer queue, song library, request approvals, a singer page and a room display.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://bullseyeleague.com">Bullseye League</a></h3>
+        <p class="meta">bullseyeleague.com</p>
+        <p>A global archery competition platform: leaderboards by distance and a network of ranges.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Leadership and community</h2>
+    <p class="sub">Building with people, not only with code.</p>
+    <ul class="timeline">
+      <li><span class="when">Training</span><strong>Vibe Coding with KJ Sheggs.</strong> Free training in building with AI, for people with no coding background. Over 20 people trained and followed up closely; it returns in 2027.</li>
+      <li><span class="when">October 2024</span><strong>Chairperson, Implementation Committee, Oyo State Digital Revolution.</strong> Chaired a committee of 26 and brokered the headline corporate sponsorship. Over 3,000 young people trained in digital skills in two days, followed by a five-month mentorship.</li>
+      <li><span class="when">Founder</span><strong>Kalku Digital Solutions Ltd</strong>, the company behind Kalku.</li>
+      <li><span class="when">2016</span><strong>Tony Elumelu Entrepreneurship Programme.</strong> One of 1,000 selected from over 45,000 applicants.</li>
+      <li><span class="when">2015</span><strong>Founder, Nairoke Entertainment.</strong> Karaoke versions of Nigerian and African songs, live shows, and the venue software that grew from them. Led a team of five.</li>
+      <li><span class="when">Community</span><strong>Vice Chairman 2, Oyo State Archery Association.</strong></li>
+      <li><span class="when">2010</span><strong>B.Sc. Microbiology, University of Ilorin.</strong></li>
+    </ul>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills and experience</h2>
+    <p class="sub">Most of it learned and done while building Orunmila and Kalku with AI agents. Open each area for detail.</p>
+
+    <details open>
+      <summary>Directing AI coding agents</summary>
+      <ul>
+        <li>Shipping production software by directing AI coding agents (Claude Code, Cursor, Antigravity): Orunmila, Kalku, OneSide, KaraokeCore and Bullseye League.</li>
+        <li>Instruction-layer engineering: versioned rule files every agent session loads, with a clear order of what wins.</li>
+        <li>Persistent, typed agent memory: one fact per file, indexed and linked.</li>
+        <li>Cold-context verification: fresh sub-agents recheck at most five claims each, to avoid anchoring bias.</li>
+        <li>Model tiering by task, with the model actually served read from the record.</li>
+        <li>Grids of parallel reader agents whose receipts are joined to a script-made list until coverage is 100%.</li>
+        <li>Multi-agent research programmes: parallel researchers, then one synthesis report.</li>
+        <li>Lifecycle hooks (UserPromptSubmit, PreToolUse, PostToolUse, Stop), including blocking Stop hooks with loop safety.</li>
+        <li>Custom skills and sub-agent definitions; session pinning; hand-over documents across context windows.</li>
+        <li>Headless agent runs with pinned sessions, budget caps and JSON-schema results; unattended runs under spend caps, memory guards and stop files.</li>
+        <li>A scheduled cloud agent that runs a weekly research watch.</li>
+        <li>Several agent sessions on one machine kept apart with git worktrees and a protected live copy.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Governing agents: protocols and verification</summary>
+      <ul>
+        <li>Agent operating protocols of my own: Tortoise, Leopard (test-driven development for agents, five rules) and Snail.</li>
+        <li>The rigmarole check, a stop rule for fix-and-check death cycles. Measured: 25 of 30 findings had been caused by earlier fixes.</li>
+        <li>Human-in-the-loop design: a fixed list of hard stops, and decision records with options, choice, reason and how to reverse it.</li>
+        <li>Machine-readable commit trailers, and a commit gate that proves red, then green, then the gates, from the session's own records.</li>
+        <li>Drift tests that fail when documents and code disagree.</li>
+        <li>A portable agent operating standard: a proof ladder, working modes, a loop and a contract for cold sub-agents.</li>
+        <li>A catalogue of "commands that lie", such as pipes that hide a failing exit code.</li>
+        <li>A close-out routine: cold verification, a pinned join of both witnesses, and open disclosure of my agents' slips.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Agent observability and claim-against-reality checking</summary>
+      <ul>
+        <li>Event capture through agent hooks (the Glove) and file-system watcher services (the Sentinel), joined event by event.</li>
+        <li>Claim checking with eight outcomes: verified, partial, phantom, phantom verification, unverifiable, silently dropped, undisclosed and untracked write.</li>
+        <li>The Closeout Gate, which can refuse a turn's end; the Babal&aacute;wo, a deterministic judge of whole sessions with a sealed, append-only verdict log.</li>
+        <li>A policy-as-code law engine: layered JSON law packs, warn or block, and a block budget per turn.</li>
+        <li>Precision measured before any rule may block: 12 of 14 findings genuine over 111 sessions.</li>
+        <li>Claim extraction from agent prose with no AI model: speech acts, negation, hedges and a labelled corpus.</li>
+        <li>Detection of silently dropped asks, weakened tests (JavaScript, pytest, Go, Rust, JUnit) and stub code.</li>
+        <li>Exit-code honesty: an exit nobody saw is not a failure, and a pipe that can hide one is flagged.</li>
+        <li>Honest verdicts: Clean only when proven; otherwise Unproven, Incomplete or Not checked.</li>
+        <li>A settle engine with five-step attribution and confidence levels; replay that matches the live engine byte for byte.</li>
+        <li>Tamper detection, and an outside tripwire of fingerprints over shell, git and SSH configuration.</li>
+        <li>Lineage: links from what an agent read to what it wrote.</li>
+        <li>An open v1 record specification, and a correlation spec for joining other tools' records.</li>
+        <li>A map of the places where agents work unseen.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Hooks and integrations for coding agents</summary>
+      <ul>
+        <li>Claude Code: all 34 hook events mapped.</li>
+        <li>An adapter registry: Claude Code and Cursor supported, 13 more experimental.</li>
+        <li>Hook-file writers for five configuration layouts; install, upgrade and uninstall safe to repeat.</li>
+        <li>A fail-safe hook contract: a hook always exits cleanly, so Orunmila never breaks the agent it watches.</li>
+        <li>Patch formats parsed (Codex apply_patch, unified diff); PowerShell and notebook edits captured; sub-agents attributed.</li>
+        <li>Adapters built from vendors' documentation and source code, and a weekly baseline of about 30 agents' hook surfaces, checked for drift.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Systems programming</summary>
+      <ul>
+        <li>Node.js with zero runtime dependencies, built-in modules only.</li>
+        <li>Inter-process communication: Unix sockets, loopback HTTP and Windows named pipes.</li>
+        <li>Single-instance locks, process supervision, signals on each operating system, and crash forensics.</li>
+        <li>macOS launchd services; Windows start-at-login without administrator rights.</li>
+        <li>File watching that works on Windows, macOS and Linux.</li>
+        <li>Safe file writes: exclusive create, owner-only permissions, fsync and atomic rename.</li>
+        <li>Paths across operating systems: case folding, short names, UNC paths and junctions.</li>
+        <li>Performance work, such as a quadratic loop cut from 4.8 seconds to 19 milliseconds.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Data integrity and cryptography</summary>
+      <ul>
+        <li>RFC 8785 canonical JSON, built from scratch with no library.</li>
+        <li>Hash-chained SHA-256 logs that survive a crash; a tamper-evident log guard.</li>
+        <li>HMAC-SHA-256 fingerprints and constant-time comparison.</li>
+        <li>A JSON Schema checker cross-checked against ajv; 16 published schemas with a drift test.</li>
+        <li>An X.509 parser, DSSE signature checks with ECDSA, the Sigstore certificate chain, and SSH commit signing.</li>
+        <li>Studied: transparency logs (RFC 6962 and 9162, SCITT, Sigsum, Rekor), threshold signatures and post-quantum standards. <span class="tag">studied</span></li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Security engineering</summary>
+      <ul>
+        <li>Authentication, authorisation and hardening for a live fintech product.</li>
+        <li>Privacy compliance (NDPR and GDPR): erasure, consent and archives.</li>
+        <li>Secret redaction at capture: over ten key types, private keys, JWTs, bearer tokens and credentials in URLs.</li>
+        <li>A red team of my own tool, from a 15-branch attack tree.</li>
+                <li>Coordinated disclosure: a security policy and private vulnerability reporting; a published threat model.</li>
+        <li>An infohazard register: evasions named, never written as recipes.</li>
+        <li>Studied: OS event sources (Endpoint Security, fanotify, eBPF, ETW), provenance-based intrusion detection, and sandboxes (Seatbelt, Landlock, gVisor, Firecracker). <span class="tag">studied</span></li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Supply chain and release engineering</summary>
+      <ul>
+        <li>npm trusted publishing with Sigstore provenance; a self-updater that checks provenance offline.</li>
+        <li>A self-update pipeline with an integrity check and a path-traversal guard.</li>
+        <li>A chain of gates before every publish: lint, accuracy, coverage and mutation testing.</li>
+        <li>A release sequence that ends with a check that the npm files equal the tagged release, byte for byte.</li>
+        <li>A full sweep of every file, command and page before each release.</li>
+        <li>Keep a Changelog and SemVer, with plain upgrade notes; install routes (npm, npx, pnpm) and upgrades tested.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Testing and quality</summary>
+      <ul>
+        <li>Test-driven development, with planted faults that prove each test can fail.</li>
+        <li>A zero-dependency test runner over 140 test files, each suite in its own process.</li>
+        <li>An in-house mutation gate covering documents, schemas and the changelog as well as code.</li>
+        <li>Coverage gates and an accuracy gate of at least 95%.</li>
+        <li>Fault injection, race and stress tests, and fuzzing (400,000 random cases).</li>
+        <li>Vitest, React Testing Library, Playwright end-to-end and accessibility tests, MSW, and integration tests on Postgres.</li>
+        <li>Command-line contract tests across 30 commands.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>DevOps and infrastructure</summary>
+      <ul>
+        <li>GitHub Actions: three operating systems by three Node versions, read-only permissions, and a guarded release workflow.</li>
+        <li>Railway hosting with continuous deployment; Doppler for secrets.</li>
+        <li>Observability: Sentry, BetterStack, health endpoints and an external watchdog.</li>
+        <li>Off-machine backups, git worktrees, Dependabot, ESLint and Prettier.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Frontend and visualisation</summary>
+      <ul>
+        <li>Next.js, React and TypeScript, with TanStack Query, Zustand, Tailwind and a design system.</li>
+        <li>A progressive web app, mobile-first from 320 pixels, accessible to WCAG AA.</li>
+        <li>Self-contained offline HTML reports, and a WebGL2 3D engine built from scratch.</li>
+        <li>Accessible SVG charts, each with its data table beside it.</li>
+        <li>Images rendered in code, and an MP4 writer built from scratch.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>LLM engineering and model evaluation</summary>
+      <ul>
+        <li>A multi-vendor LLM router (OpenAI, Anthropic, DeepSeek, OpenRouter) with failover chains and cooldowns.</li>
+        <li>Structured outputs with JSON schema, tool use and validation.</li>
+        <li>Understanding in English, Pidgin, Yor&ugrave;b&aacute;, Hausa and Igbo.</li>
+        <li>Vision and OCR for receipts and scanned statements; speech-to-text for voice notes.</li>
+        <li>Golden-set evaluations with a precision floor per intent; LLM cost accounting.</li>
+        <li>Models tested in sealed labs, with the model read from the host's own record; prompt-injection tests in the AgentDojo style.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Backend, data, messaging and payments</summary>
+      <ul>
+        <li>Node, TypeScript and Fastify; a modular REST API; background workers and a job queue on Postgres; Redis.</li>
+        <li>Supabase Postgres: versioned migrations, row-level security and an append-only ledger.</li>
+        <li>WhatsApp Cloud API and Telegram Bot API behind one channel router.</li>
+        <li>Paystack subscriptions with a reconciliation worker; multi-currency logic.</li>
+        <li>MCP servers in daily use, and a minimal MCP server built for attack testing.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Research, lab design and red teaming</summary>
+      <ul>
+        <li>Sealed lab sandboxes with planted bugs, and ground truth from file hashes taken before and after each run.</li>
+        <li>Preregistration: plans hashed before any run, rules frozen, held-out sets, and hypotheses reported as they fell.</li>
+        <li>The OWASP Top 10 for Agentic Applications 2026 mapped row by row: 230 rows, 59 runs.</li>
+        <li>Anthropic's December 2026 risk-report scenarios staged as a red-against-blue scoreboard.</li>
+        <li>A UK AI Security Institute incident re-enacted with harmless stand-ins.</li>
+        <li>Attack scenarios: poisoned dependencies and agent rule files, persistence, memory poisoning, sub-agent relays and intruder processes.</li>
+        <li>Attribution methods for rogue AI agents, built for the Apart Research and Abarian "Rogue AI: Early Warning &amp; Attribution" hackathon (December 2026).</li>
+        <li>Incident analysis of destructive agent incidents and the 2026 supply-chain campaigns.</li>
+        <li>Statistics: Wilson intervals, ROC AUC, bootstrap, confusion matrices, Markov chains and Monte Carlo simulation.</li>
+        <li>Reproducibility: every figure made by script, no number typed by hand.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Research fields studied</summary>
+      <ul>
+        <li>AI safety: control and trusted monitoring, scheming and sabotage, chain-of-thought faithfulness, scalable oversight, evaluation awareness.</li>
+        <li>Interpretability; formal methods (Hoare logic, TLA+, Z3, Lean, Dafny); runtime verification.</li>
+        <li>Provenance (PROV-DM, in-toto), distributed systems (Lamport clocks, Raft, CRDTs) and record linkage.</li>
+        <li>Neuroscience (efference copy, predictive coding) and human factors (Bainbridge's "ironies of automation", the Swiss cheese model).</li>
+        <li>Audit and AI law: ISAE 3000, SOC 2, the EU AI Act (Articles 12 and 19), ISO/IEC 42001 and the NIST AI RMF.</li>
+        <li>Machine behaviour and agent science.</li>
+        <li>If&aacute;, the cultural lens for Orunmila's design language.</li>
+      </ul>
+    </details>
+
+    <details>
+      <summary>Open source, writing and community</summary>
+      <ul>
+        <li>Apache 2.0 with NOTICE and SPDX headers, a trademark policy and the Contributor Covenant.</li>
+        <li>Outside pull requests reviewed with tests that must fail first; every contributor credited by name.</li>
+        <li>White papers for each release, re-measured on the published package; a layered documentation set.</li>
+        <li>A README rewritten for first-time readers, with the depth moved into a layered guide.</li>
+        <li>Writing in public on LinkedIn about building with AI agents and what they actually do.</li>
+      </ul>
+    </details>
+
+    <p class="note" style="margin-top:18px">Languages in my projects: JavaScript (Node.js), TypeScript, Python, Go, SQL, Bash and GLSL, written with AI agents. I am learning Python myself.</p>
+  </div>
+</section>
+
+<section id="press">
+  <div class="wrap">
+    <h2>Press</h2>
+    <p><a href="https://tribuneonlineng.com/why-i-am-plugging-ibadan-into-the-global-tech-ecosystem-segun-ayoade/">"Why I am plugging Ibadan into the global tech ecosystem"</a>, interview by Rotimi Ige, Nigerian Tribune, 24 June 2026.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    &copy; 2026 Olusegun Oluwatosin Ayoade &middot; <a href="https://github.com/RevSheggs">github.com/RevSheggs</a>
+  </div>
+</footer>
+</body>
+</html>
